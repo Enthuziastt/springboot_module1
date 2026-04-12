@@ -1,15 +1,3 @@
 spring:
   application:
     name: demo
-
-  h2:
-    console: enabled
-
-  datasource:
-    url: jdbc:h2:file:C:\Users\user\OneDrive\code_base\zip\adhoc_files
-    username: learning_db
-    password: learning_db@123
-
-  jpa:
-    hibernate:
-      ddl-auto: update
