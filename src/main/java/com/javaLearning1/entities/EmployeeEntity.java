@@ -11,7 +11,7 @@ import lombok.Setter;
 
 import java.time.LocalDate;
 
-@Entity @EqualsAndHashCode @Getter @Setter public class employeeEntity {
+@Entity @EqualsAndHashCode @Getter @Setter public class EmployeeEntity {
 
 
     @Id @GeneratedValue(strategy = GenerationType.AUTO) private Long id;
