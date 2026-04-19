@@ -12,10 +12,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 
     @ExceptionHandler(UserNotFoundException.class)
-    public ResponseEntity<ApiError> handleUserNotFoundException(UserNotFoundException exception) {
+    public ResponseEntity<ApiResponse<?>> handleUserNotFoundException(UserNotFoundException exception) {
         ApiError exceptionObj =
                 ApiError.builder().message(exception.getMessage()).statusCode(HttpStatus.NOT_FOUND).build();
-        return new ResponseEntity<>(exceptionObj, HttpStatus.NOT_FOUND);
+        return handleUserResponseEntity(exceptionObj);
     }
 
+    private ResponseEntity<ApiResponse<?>> handleUserResponseEntity(ApiError apiError) {
+        return new ResponseEntity<>(new ApiResponse<>(apiError), apiError.getStatusCode());
+
+    }
 }
