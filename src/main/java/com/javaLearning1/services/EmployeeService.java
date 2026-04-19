@@ -8,6 +8,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service public class EmployeeService {
@@ -33,8 +34,9 @@ import java.util.stream.Collectors;
         this.employeeRepository.save(inputEmployee);
     }
 
-    public EmployeeDTO getEmployeeById(Long id) {
-        EmployeeEntity outputEmployee = this.employeeRepository.findById(id).orElse(null);
-        return this.modelMapper.map(outputEmployee, EmployeeDTO.class);
+    public Optional<EmployeeDTO> getEmployeeById(Long id) {
+        return this.employeeRepository.findById(id)
+                                      .map(employeeEntity -> this.modelMapper.map(employeeEntity, EmployeeDTO.class));
+
     }
 }
